@@ -1,0 +1,287 @@
+/* --- Global Styles --- */
+:root {
+    --primary-color: #007BFF;
+    --secondary-color: #28a745;
+    --text-color: #333;
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 15px 5%;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+}
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 10px 15px; /* Adjusted padding for more links */
+    margin: 0 5px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* --- Main Content Layout --- */
+main {
+    padding: 40px 5%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* --- Home/Profile Section (FLEXBOX LAYOUT) --- */
+.home-section {
+    text-align: center;
+}
+
+.profile-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.profile-content {
+    display: flex; /* Enable Flexbox */
+    align-items: flex-start; /* Align content to the top */
+    gap: 30px; /* Space between image and text */
+    margin-bottom: 20px;
+    text-align: left; /* Make text inside the content align left */
+}
+
+.profile-photo {
+    width: 180px; 
+    height: 180px;
+    flex-shrink: 0; 
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--primary-color);
+}
+
+.profile-text h1, .profile-text h2 {
+    margin-top: 0;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 10px 25px;
+    margin-top: 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #1e7e34;
+}
+
+/* --- Resume Section --- */
+.resume-section h1 {
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.experience article {
+    margin-bottom: 25px;
+    padding-left: 15px;
+    border-left: 3px solid var(--secondary-color);
+}
+
+.experience article h4 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.dates {
+    font-style: italic;
+    font-size: 0.9em;
+    color: #666;
+    margin: 5px 0;
+}
+
+.skill-list span {
+    display: inline-block;
+    background-color: #e9ecef;
+    padding: 5px 10px;
+    margin: 5px;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+/* --- PROJECTS PAGE STYLES --- */
+.project-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+.project-card {
+    background-color: var(--card-bg);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    flex: 1 1 calc(50% - 15px); /* Two cards per row */
+    min-width: 300px; 
+    transition: transform 0.3s;
+}
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.project-card h4 {
+    color: var(--primary-color);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+.project-card a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+/* --- BLOG PAGE STYLES (Reusing .experience) --- */
+.article-list .experience {
+    margin-bottom: 30px;
+    padding-left: 15px;
+    border-left: 3px solid var(--secondary-color);
+}
+.article-list h4 {
+    color: var(--primary-color);
+    margin: 0 0 5px 0;
+}
+
+
+/* --- Contact/Bio Section --- */
+.bio-data-details table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.bio-data-details th, .bio-data-details td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+.bio-data-details th {
+    background-color: #f8f8f8;
+    width: 30%;
+}
+
+#contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+#contactForm label {
+    font-weight: bold;
+}
+
+#contactForm input, #contactForm textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#contactForm button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+#contactForm button:hover {
+    background-color: #0056b3;
+}
+
+.hidden {
+    display: none;
+}
+
+#formMessage {
+    text-align: center;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 5px;
+    color: white;
+    background-color: var(--secondary-color); 
+    max-width: 500px;
+    margin: 15px auto 0 auto;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: white;
+    margin-top: 40px;
+}
+
+
+/* --- RESPONSIVENESS (Media Queries) --- */
+
+@media (max-width: 768px) {
+    /* Home Page: Stack image and text */
+    .profile-content {
+        flex-direction: column; 
+        align-items: center; 
+        text-align: center; 
+    }
+    .profile-photo {
+        margin-bottom: 20px;
+    }
+
+    /* Projects Page: Single column */
+    .project-card {
+        flex: 1 1 100%; 
+    }
+    
+    /* Navigation: Allow wrapping */
+    nav {
+        flex-wrap: wrap;
+    }
+    nav a {
+        flex: 1 1 45%; /* Two items per row */
+        margin: 5px;
+        text-align: center;
+    }
+}
